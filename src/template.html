@@ -4,8 +4,117 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Todo List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Mono&display=swap" rel="stylesheet">
 </head>
 <body>
-    
+    <div id="container">
+        <button id="new-task-button">
+            Add New Task
+        </button>
+        <div id="page-header">
+        </div>
+        <div id="status-header">
+            <input type="radio" id="status-open" name="status" value="Open" checked>
+            <label for="status-open">Open</label>
+            <input type="radio" id="status-completed" name="status" value="Completed">
+            <label for="status-completed">Completed</label>
+        </div>
+        <div id="page-content">
+        </div>  
+    </div>
+    <div id="side-bar">
+        <div id="logo">
+            <img src="./assets/logo-todo.svg" alt="logo">
+            <div id="logo-text">Doit</div>
+        </div>
+        <div id="sb-section-1">
+            <div id="today">
+                <img src="./assets/today.svg" alt="today-icon" class="today-class">
+                <div class="today-class">Today</div>
+            </div>
+            <div id="tomorrow">
+                <img src="./assets/tomorrow.svg" alt="tomorrow-icon" class="tomorrow-class">
+                <div class="tomorrow-class">Tomorrow</div>
+            </div>
+            <div id="next7d">
+                <img src="./assets/next7days.svg" alt="next-7-days-icon" class="next7d-class">
+                <div class="next7d-class">Next 7 Days</div>
+            </div>
+            <div id="all-tasks">
+                <img src="./assets/all.svg" alt="all-tasks-icon" class="all-tasks-class">
+                <div class="all-tasks-class">All</div>
+            </div>
+        </div>
+        <div class="divider"></div>
+        <div id="sb-section-2">Project List</div>
+        <div class="divider"></div>
+        <div id="sb-section-3">
+            <div id="settings">
+                <img src="./assets/settings.svg" alt="settings-icon" class="settings-class">
+                <div class="settings-class">Settings</div>
+            </div>
+            <div id="support">
+                <img src="./assets/support.svg" alt="support-icon" class="support-class">
+                <div class="support-class">Support</div>
+            </div>
+            <div id="privacy">
+                <img src="./assets/privacy.svg" alt="privacy-icon" class="privacy-class">
+                <div class="privacy-class">Privacy</div>
+            </div>   
+        </div>
+    </div>
+
+    <!-- pop-up dialog box containing a form to add new task -->
+    <dialog id="new-task-dialog">
+        <form method="dialog" id="new-task-form">
+            <div id="dialogform">
+                <p id="dialog-title">Add a New Task</p><br>
+
+                <label for="project-name">Project Name:</label><br>
+                <input list="project-list" id="project-name" name="project-name" required>  <br><br>
+                <datalist id="project-list"></datalist>
+
+                <label for="task-name">Task Name:</label><br>
+                <input type="text" id="task-name" name="task-name" required>  <br>
+                <span id="duplicate-task-msg" aria-live="polite"></span><br><br>
+
+                <label for="start-date">Start Date:</label><br>
+                <input type="datetime-local" id="start-date" name="start-date" required>  <br><br>
+
+                <label for="due-date">Due Date:</label><br>
+                <input type="datetime-local" id="due-date" name="due-date" required>  <br><br>
+
+                <label>Priority: </label>
+                <label for="task-priority-low">Low</label>
+                <input type="radio" id="task-priority-low" name="task-priority" value="Low" checked>
+                <label for="task-priority-high">High</label>
+                <input type="radio" id="task-priority-high" name="task-priority" value="High">
+
+            </div>
+            <div id="dialog-btns">
+                <br><br>
+                <button id="cancel-btn" type="reset">Cancel</button>
+                <button id="save-btn" type="submit">Save</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- pop-up dialog box to display info for a specific task-->
+    <dialog id="task-dialog">
+        <form>
+            <div id="task-dialog-proj"></div>
+            <div id="task-dialog-task"></div>
+            <div id="task-dialog-created"></div>
+            <div id="task-dialog-due"></div>
+            <div id="task-prority"></div>
+            <button id="task-complete-btn" type="button">Mark This Task as Compeleted</button>
+            <button id="task-delete-btn" type="button">Delete This Task</button>
+            <button id="task-cancel-btn" type="button">Cancel</button>
+        </form>
+    </dialog>
+
 </body>
 </html>
